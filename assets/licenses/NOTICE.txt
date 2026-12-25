@@ -1,0 +1,23 @@
+Grand Hearth
+Copyright 2026 Jeremy Kenedy
+
+The Android service, settings and installer adapt Alloy Tide by Jeremy Kenedy, Copyright 2026, Apache License 2.0. This edition uses its own renderer and controls.
+Media playback adapts Hearth Presence by Jeremy Kenedy under Apache 2.0.
+Grand Hearth adds five scenic backgrounds, adjustable architecture and
+live shading. The outdoor scene isolates the flames over a lakeside fire pit.
+
+Bundled wood footage: Fantastic-fireplace-fire-chimney-hearth- background -
+texture - motion graphics - free video library.webm by free video library (2018).
+Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://commons.wikimedia.org/wiki/File:Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm
+https://creativecommons.org/licenses/by/3.0/
+Adapted by slight desaturation, H.264 transcoding and loop-boundary blending.
+
+The modern linear scene combines isolated flame emission from the wood source
+above (CC BY 3.0) with an original rendered black-steel burner and glass bed
+(Apache-2.0). Changes include temporal background subtraction, removal of fuel
+and room pixels, independent time offsets, additive compositing and loop blending.
+It depicts a modern burner; its recorded flame source is wood combustion.
+Original authors do not endorse this application.
+
+Crackle audio is original synthesized audio, Apache-2.0.
