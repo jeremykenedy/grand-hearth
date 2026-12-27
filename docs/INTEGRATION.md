@@ -13,7 +13,7 @@
 | Schema | `content://com.jeremykenedy.grandhearth.settings/schema` |
 | Values | `content://com.jeremykenedy.grandhearth.settings/settings` |
 
-Use [the 1.0.0 release](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.0.0) and verify the APK against its checksum. The signing certificate SHA256 is `f2946460df478a9c264088fed79c4503a07ed2ea0272b58a0bfaa8af160f918c`.
+Use [the 1.1.0 release](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.1.0) and verify the APK against its checksum. The signing certificate SHA256 is `f2946460df478a9c264088fed79c4503a07ed2ea0272b58a0bfaa8af160f918c`.
 
 Query the provider for accepted values, then write one key at a time. Settings apply when the next preview or dream begins.
 

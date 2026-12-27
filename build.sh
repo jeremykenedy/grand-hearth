@@ -10,8 +10,8 @@ UNSIGNED=false
 if [[ "${1:-}" == "--unsigned" ]]; then UNSIGNED=true; fi
 KEYSTORE="${GRAND_HEARTH_KEYSTORE:-$HOME/.android/grand-hearth.jks}"
 KEYPASS="${GRAND_HEARTH_KEYPASS:-$HOME/.android/grand-hearth.pass}"
-VERSION_NAME="${VERSION_NAME:-1.0.0}"
-VERSION_CODE="${VERSION_CODE:-1}"
+VERSION_NAME="${VERSION_NAME:-1.1.0}"
+VERSION_CODE="${VERSION_CODE:-2}"
 
 for tool in javac keytool openssl zip; do
   command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 1; }

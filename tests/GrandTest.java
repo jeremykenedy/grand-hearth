@@ -59,6 +59,27 @@ public final class GrandTest {
       fast |= opts.speed > 1;
     }
     check(slow && fast);
+    GrandOptions absent = new GrandOptions(null, new Random(5), false);
+    GrandOptions older = new GrandOptions(new String[] {"gothic"}, new Random(5), false);
+    check(absent.thickness == 1 && older.thickness == 1);
+    values[1] = "none";
+    check(new GrandOptions(values, new Random(5), false).thickness == 0f);
+    values[1] = "slim";
+    float slim = new GrandOptions(values, new Random(5), false).thickness;
+    values[1] = "grand";
+    check(new GrandOptions(values, new Random(5), false).thickness > slim);
+    values[7] = "ceramic";
+    values[8] = "glass";
+    values[12] = "high";
+    values[13] = "60";
+    values[15] = "graphite";
+    GrandOptions tuned = new GrandOptions(values, new Random(5), false);
+    check(
+        tuned.interior == 5
+            && tuned.fuel == 3
+            && tuned.detail == 24
+            && tuned.frameRate == 60
+            && tuned.modernFinish == 5);
     values[0] = "invalid";
     check(new GrandOptions(values, new Random(5), false).scene == 0);
   }

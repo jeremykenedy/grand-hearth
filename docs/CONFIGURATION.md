@@ -1,33 +1,41 @@
-# Grand Hearth on TV
+# Configuration
 
-Choose carved Gothic oak, a stone castle, pale marble, a wide modern burner or a campfire by a mountain lake. Set the mantel thickness and flame size separately. Crackle starts off.
+Open the app from the TV launcher. Focus a control with the remote, press Select and choose its value. Open the preview to see the result. Back returns to settings. Existing preferences stay on the TV when the app updates. Every visual control also accepts Random. Randomize visuals on start keeps the saved crackle choice.
 
-Use the D-pad to select a setting and press Select to open its choices. Preview starts a new session. Press Back to return to your settings. Each option also accepts Random. Randomize visuals keeps the saved crackle choice. Set Crackle to Off to keep all sessions silent.
+## Fire and architecture
 
-| Control | Choices | Default |
+The fire runs continuously in a volume shader. Wood logs, glowing embers and modern fuel beds are drawn in the scene. The renderer uses no recorded flame video. The surrounding scene images remain still while the flame volume, sparks, fire lighting and optional camera drift move.
+
+Choose a firebox interior independently of the mantel. Charcoal is the default. Herringbone and brick have visible mortar joints. Slate, steel and ceramic change the wall surface behind the flames. These choices apply to indoor fireboxes. The outdoor campfire keeps its scenic surroundings.
+
+Mantel width changes the opening and surrounding architecture. None removes the surround and expands the firebox. The modern wide fireplace has three opening shapes and six material finishes. Flame size changes the flame volume without resizing the logs.
+
+| Control | Default | Choices |
 | --- | --- | --- |
-| Scene | Gothic, Castle, Marble, Linear, Campfire | Gothic |
-| Mantel thickness | Slim, Light, Classic, Deep, Grand | Classic |
-| Burn speed | Slow, Steady, Fast | Steady |
-| Lighting | Dim, Warm, Bright | Warm |
-| Flame size | Small, Medium, Large | Medium |
-| Flame color | Natural, Amber, Blue | Natural |
-| Crackle | Off, Quiet, Full | Off |
+| Scene | gothic | gothic, castle, marble, linear, campfire |
+| Mantel thickness | classic | slim, light, classic, deep, grand, none |
+| Burn speed | steady | slow, steady, fast |
+| Lighting | warm | dim, warm, bright |
+| Flame size | medium | small, medium, large |
+| Flame color | natural | natural, amber, blue |
+| Crackle | off | off, quiet, full |
+| Firebox interior | charcoal | charcoal, herringbone, brick, slate, steel, ceramic |
+| Fuel bed | scene | scene, wood, embers, gas, glass, stones |
+| Flame turbulence | natural | calm, natural, lively |
+| Rising sparks | subtle | off, subtle, many |
+| Wood arrangement | stacked | stacked, crossed, single |
+| Flame detail | balanced | efficient, balanced, high |
+| Frame rate | 30 | 24, 30, 60 |
+| Camera drift | gentle | off, gentle |
+| Modern surround finish | limestone | limestone, travertine, concrete, white, oak, graphite |
+| Modern firebox shape | ultrawide | ultrawide, cinema, classic |
 
-Mantel thickness changes the indoor surrounds. It has no effect on the outdoor campfire. Linear uses a wide glass bed with flames isolated from a wood fire. The scenery is still. The flames and their lighting move.
+Detail controls how many depth samples build the flames. Efficient uses 12, balanced 18 and high 24. Try balanced at 30 FPS first. A high setting can cost more GPU time. The requested cadence is a limit, and does not establish that every TV can maintain it.
 
-## Fire TV preview
+## Sound and motion
 
-![Five fireside scenes on Fire TV](../art/screenshots/preview-firetv.png)
+Crackle stays off unless selected. The sound is synthesized and separate from individual flame events. Camera drift slowly changes the complete view. Rising sparks move independently. Brightness and flame color are artistic controls. Changing them does not simulate a real gas valve, fuel supply or physical combustion.
 
-## More scenes on Google TV
+## Host settings
 
-<table><tr><td><img src="../art/screenshots/castle-google-tv.png" alt="Castle scene"><br>Castle</td><td><img src="../art/screenshots/marble-google-tv.png" alt="Marble scene"><br>Marble</td></tr><tr><td><img src="../art/screenshots/linear-google-tv.png" alt="Linear scene"><br>Linear</td><td><img src="../art/screenshots/campfire-google-tv.png" alt="Campfire scene"><br>Campfire</td></tr></table>
-
-## Google TV
-
-<table><tr>
-<td><img src="../art/screenshots/settings-google-tv.png" alt="Grand Hearth settings"><br>Settings</td>
-<td><img src="../art/screenshots/dream-google-tv.png" alt="Grand Hearth during idle"><br>Automatic idle</td>
-<td><img src="../art/screenshots/credits-google-tv.png" alt="Licenses for Grand Hearth"><br>Credits and licenses</td>
-</tr></table>
+The app's exported settings provider keeps existing keys valid and adds the controls shown above. Read its schema for exact choice strings. Invalid keys and choices are rejected. The provider exposes visual preferences only.

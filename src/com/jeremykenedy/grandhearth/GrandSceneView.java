@@ -2,18 +2,13 @@ package com.jeremykenedy.grandhearth;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
-import android.media.PlaybackParams;
-import android.opengl.GLES11Ext;
 import android.opengl.GLES20;
 import android.opengl.GLSurfaceView;
 import android.opengl.GLUtils;
 import android.preference.PreferenceManager;
-import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -33,25 +28,23 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
   };
   private final FloatBuffer vertices =
       ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer();
-  private final float[] matrix = new float[16];
   private final HashMap<String, Integer> uniforms = new HashMap<>();
   private int position;
   private volatile boolean active;
-  private boolean playing;
-  // Some Fire OS decoders stop delivering frame callbacks during playback.
+
   private final Runnable tick =
       new Runnable() {
         @Override
         public void run() {
           if (!active) return;
           requestRender();
-          postDelayed(this, 33);
+          postDelayed(this, 1000 / options.frameRate);
         }
       };
-  private SurfaceTexture video;
-  private MediaPlayer player;
   private MediaPlayer sound;
-  private int program, texture, frame;
+  private boolean soundStarted;
+  private int program, noise, frame;
+  private int width, height;
   private long started;
 
   public GrandSceneView(Context context) {
@@ -93,18 +86,10 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
   }
 
   private void dispose() {
-    playing = false;
-    if (player != null) {
-      player.release();
-      player = null;
-    }
+    soundStarted = false;
     if (sound != null) {
       sound.release();
       sound = null;
-    }
-    if (video != null) {
-      video.release();
-      video = null;
     }
   }
 
@@ -149,16 +134,25 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
     uniforms.clear();
     for (String name :
         new String[] {
-          "fire",
           "frame",
-          "videoMatrix",
+          "noiseMap",
+          "resolution",
           "time",
           "opening",
           "mode",
           "color",
           "brightness",
           "thickness",
-          "size"
+          "size",
+          "interior",
+          "fuel",
+          "turbulence",
+          "embers",
+          "logStyle",
+          "detail",
+          "modernFinish",
+          "modernShape",
+          "drift"
         }) {
       uniforms.put(name, GLES20.glGetUniformLocation(program, name));
     }
@@ -167,31 +161,12 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
     GLES20.glDeleteShader(fragment);
     int[] textures = new int[1];
     GLES20.glGenTextures(1, textures, 0);
-    texture = textures[0];
-    GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, texture);
-    GLES20.glTexParameteri(
-        GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR);
-    GLES20.glTexParameteri(
-        GLES11Ext.GL_TEXTURE_EXTERNAL_OES, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR);
+    noise = textures[0];
+    loadTexture(noise, "flame-noise.png", true);
     GLES20.glGenTextures(1, textures, 0);
     frame = textures[0];
-    loadTexture(frame, GrandOptions.SCHEMA[0][options.scene + 3] + ".png");
-    video = new SurfaceTexture(texture);
-    Surface surface = new Surface(video);
-    player = new MediaPlayer();
-    try (AssetFileDescriptor asset =
-        getResources().openRawResourceFd(options.scene == 3 ? R.raw.linear : R.raw.wood)) {
-      player.setDataSource(asset.getFileDescriptor(), asset.getStartOffset(), asset.getLength());
-      player.setSurface(surface);
-      player.setLooping(true);
-      player.setVolume(0, 0);
-      player.prepare();
-
-    } catch (java.io.IOException e) {
-      throw new IllegalStateException("The bundled fire could not play", e);
-    } finally {
-      surface.release();
-    }
+    loadTexture(frame, GrandOptions.SCHEMA[0][options.scene + 3] + ".png", false);
+    started = System.nanoTime();
     if (options.volume > 0f) {
       sound = MediaPlayer.create(getContext(), R.raw.crackle);
       sound.setLooping(true);
@@ -200,21 +175,20 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
     }
   }
 
-  private void play(MediaPlayer track) {
-    track.setPlaybackParams(new PlaybackParams().setSpeed(options.speed).setPitch(1f));
-    track.start();
-  }
-
-  private void loadTexture(int textureId, String filename) {
+  private void loadTexture(int textureId, String filename, boolean repeat) {
     try (java.io.InputStream stream = getContext().getAssets().open(filename)) {
       Bitmap bitmap = BitmapFactory.decodeStream(stream);
       GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, textureId);
       GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR);
       GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR);
       GLES20.glTexParameteri(
-          GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE);
+          GLES20.GL_TEXTURE_2D,
+          GLES20.GL_TEXTURE_WRAP_S,
+          repeat ? GLES20.GL_REPEAT : GLES20.GL_CLAMP_TO_EDGE);
       GLES20.glTexParameteri(
-          GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE);
+          GLES20.GL_TEXTURE_2D,
+          GLES20.GL_TEXTURE_WRAP_T,
+          repeat ? GLES20.GL_REPEAT : GLES20.GL_CLAMP_TO_EDGE);
       GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bitmap, 0);
       bitmap.recycle();
     } catch (java.io.IOException error) {
@@ -225,6 +199,8 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
   @Override
   public void onSurfaceChanged(GL10 gl, int w, int h) {
 
+    width = w;
+    height = h;
     GLES20.glViewport(0, 0, w, h);
   }
 
@@ -236,31 +212,35 @@ public final class GrandSceneView extends GLSurfaceView implements GLSurfaceView
   public void onDrawFrame(GL10 gl) {
     GLES20.glClearColor(0, 0, 0, 1);
     GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
-    if (!active || video == null) return;
-    if (!playing) {
-      play(player);
-      if (sound != null) play(sound);
-      started = System.nanoTime();
-      playing = true;
-      return;
+    if (!active) return;
+    if (sound != null && !soundStarted) {
+      sound.start();
+      soundStarted = true;
     }
-    video.updateTexImage();
-    video.getTransformMatrix(matrix);
     GLES20.glUseProgram(program);
     GLES20.glActiveTexture(GLES20.GL_TEXTURE1);
     GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, frame);
     GLES20.glUniform1i(uniforms.get("frame"), 1);
     GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
-    GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, texture);
-    GLES20.glUniform1i(uniforms.get("fire"), 0);
-    GLES20.glUniformMatrix4fv(uniforms.get("videoMatrix"), 1, false, matrix, 0);
+    GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, noise);
+    GLES20.glUniform1i(uniforms.get("noiseMap"), 0);
+    GLES20.glUniform2f(uniforms.get("resolution"), width, height);
     GLES20.glUniform4fv(uniforms.get("opening"), 1, OPENINGS[options.scene], 0);
-    uniform("time", (System.nanoTime() - started) * 1e-9f);
+    uniform("time", (System.nanoTime() - started) * 1e-9f * options.speed);
     uniform("mode", options.scene);
     uniform("color", options.color);
     uniform("brightness", options.brightness);
     uniform("thickness", options.thickness);
     uniform("size", options.size);
+    uniform("interior", options.interior);
+    uniform("fuel", options.fuel);
+    uniform("turbulence", options.turbulence);
+    uniform("embers", options.embers);
+    uniform("logStyle", options.logStyle);
+    uniform("detail", options.detail);
+    uniform("drift", options.drift);
+    uniform("modernFinish", options.modernFinish);
+    uniform("modernShape", options.modernShape);
     GLES20.glEnableVertexAttribArray(position);
     GLES20.glVertexAttribPointer(position, 2, GLES20.GL_FLOAT, false, 0, vertices);
     GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);

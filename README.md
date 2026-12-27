@@ -17,9 +17,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink.svg" alt="Sponsor on GitHub"></a>
 </p>
 
-[Download Grand Hearth 1.0.0](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.0.0) and choose **Preview animation** to try it on your TV. If you enjoy it, please star this repository on GitHub.
+[Download Grand Hearth 1.1.0](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.1.0) and choose **Preview animation** to try it on your TV. If you enjoy it, please star this repository on GitHub.
 
-[![Five fireside scenes on Fire TV](art/screenshots/preview-firetv.png)](docs/CONFIGURATION.md)
+[![Grand Hearth 1.1.0 on Google TV](art/screenshots/fire-code2-api34.png)](docs/SCREENSHOTS.md)
 
 ## Table of contents
 
@@ -35,8 +35,8 @@
 | Feature | What you can do | Guide |
 | --- | --- | --- |
 | Scenes | Switch between Gothic, Castle, Marble, Linear and Campfire. | [Gallery](docs/CONFIGURATION.md) |
-| Mantel | Choose one of five thicknesses for the four indoor scenes. | [Surrounds](docs/CONFIGURATION.md) |
-| Fire | Set flame size, color, speed and room lighting. | [Controls](docs/CONFIGURATION.md) |
+| Mantel | Choose five widths or None. Set the firebox walls and modern surround finish. | [Surrounds](docs/CONFIGURATION.md) |
+| Fire | Set flame height, fuel bed, turbulence, sparks, detail and frame rate. | [Controls](docs/CONFIGURATION.md) |
 | Sound | Keep it silent or add quiet or full crackle. | [Settings](docs/CONFIGURATION.md) |
 
 ## Requirements
@@ -45,7 +45,7 @@ Android 6.0 (API 23) or newer with OpenGL ES 2.0. The installer needs Python 3 a
 
 ## Installation
 
-Download [the APK and checksum](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.0.0). From a checkout of this repository, the guided installer can also download and check the latest release.
+Download [the APK and checksum](https://github.com/jeremykenedy/grand-hearth/releases/tag/v1.1.0). From a checkout of this repository, the guided installer can also download and check the latest release.
 
 ```sh
 python3 install.py --serial YOUR_TV_IP:5555
@@ -77,12 +77,14 @@ Fire TV UI discovers an installed protected DreamService and opens its app-owned
 
 ## Documentation
 
-- [Controls and screenshots](docs/CONFIGURATION.md)
+- [Controls](docs/CONFIGURATION.md)
+- [Native screenshots](docs/SCREENSHOTS.md)
 - [Device checks](docs/VERIFICATION.md)
 - [Build and tests](docs/BUILDING.md)
 - [Integration guide](docs/INTEGRATION.md)
-- [Release notes](docs/v1.0.0.md)
+- [Release notes](docs/v1.1.0.md)
+- [Previous release](docs/v1.0.0.md)
 
 ## License
 
-The app uses the [Apache License 2.0](LICENSE). Fire footage by free video library is adapted under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See [sources and changes](NOTICE).
+The app uses the [Apache License 2.0](LICENSE). See [sources and changes](NOTICE).

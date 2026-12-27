@@ -1,3 +1,11 @@
+# Grand Hearth 1.1.0 verification
+
+The signed 1.1.0/code 2 build compiled locally with the existing production certificate. Settings and installer host gates pass with their required 100% line and branch coverage. The shader also compiles in a macOS development renderer, which is separate from the native gate.
+
+On the Google TV API 34 emulator, the signed package opens Settings and Preview. Two native captures show different flame states while Preview remains focused. Additional native captures show distinct Slim, Grand and None mantel widths, the brick firebox interior and the modern wide scene. A retest verifies the campfire with its original lake and mountain background sampled across the full frame. The refreshed [gallery](SCREENSHOTS.md) uses these captures. No physical device, long session, thermal or frame timing claim is made for this version.
+
+## Earlier release evidence
+
 # Grand Hearth 1.0.0 checks
 
 | Device | Result |
